@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RORI COMMUNITY FC</title>
+
+<style>
+    /* VARIABLES */
+    :root {
+        --bg-main: #0b1220;
+        --bg-card: #111a2e;
+        --accent: #00d4ff;
+        --accent-hover: #00aacc;
+        --text-light: #fff;
+        --text-muted: #aaa;
+    }
+
+    /* BASE STYLES */
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: var(--bg-main);
+        color: var(--text-light);
+    }
+
+    /* HEADER & NAVIGATION */
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 8%;
+        background: var(--bg-card);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo img {
+        height: 45px;
+        width: 45px;
+        object-fit: contain;
+    }
+
+    .logo h1 {
+        font-size: 18px;
+        color: var(--accent);
+        margin: 0;
+    }
+
+    nav {
+        display: flex;
+        gap: 15px;
+    }
+
+    nav a {
+        color: var(--text-light);
+        text-decoration: none;
+        font-size: 14px;
+        transition: color 0.3s ease;
+    }
+
+    nav a:hover, nav a:focus {
+        color: var(--accent);
+        outline: none;
+    }
+
+    /* HERO SECTION */
+    .hero {
+        text-align: center;
+        padding: 70px 20px;
+        background: linear-gradient(to right, var(--bg-main), #14213d);
+    }
+
+    .hero h2 {
+        font-size: 34px;
+        margin-bottom: 10px;
+    }
+
+    .hero p {
+        color: var(--text-muted);
+        letter-spacing: 2px;
+    }
+
+    /* GENERAL SECTIONS & CARDS */
+    section {
+        padding: 50px 8%;
+    }
+
+    .card {
+        background: var(--bg-card);
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 15px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+    }
+
+    /* FORMS */
+    form {
+        max-width: 450px;
+        margin: auto;
+        background: var(--bg-card);
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+
+    input, select, button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        border: 1px solid transparent;
+        border-radius: 5px;
+        box-sizing: border-box; /* Ensures padding doesn't break width */
+    }
+
+    input:focus, select:focus {
+        outline: none;
+        border: 1px solid var(--accent);
+    }
+
+    button {
+        background: var(--accent);
+        font-weight: bold;
+        color: #000;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    button:hover {
+        background: var(--accent-hover);
+    }
+
+    /* FOOTER */
+    footer {
+        text-align: center;
+        padding: 20px;
+        background: var(--bg-card);
+        margin-top: 40px;
+        font-size: 13px;
+        color: var(--text-muted);
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <img src="logo.png" alt="Rori Community FC Logo">
+        <h1>RORI COMMUNITY FC</h1>
+    </div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#news">News</a>
+        <a href="#matches">Matches</a>
+        <a href="#team">Team</a>
+        <a href="#register">Register</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h2>RORI COMMUNITY FOOTBALL CLUB</h2>
+    <p>UNITY · HEALTH · COMMUNITY</p>
+</section>
+
+<section id="news">
+    <h2>Latest News</h2>
+    <div class="card">📅 Training every Tuesday 12:00 - 14:30</div>
+    <div class="card">✅ New player registration is open</div>
+    <div class="card">⚽ Friendly matches coming soon</div>
+</section>
+
+<section id="matches">
+    <h2>Matches</h2>
+    <div class="card">Match schedule will be updated soon. Check back later!</div>
+</section>
+
+<section id="team">
+    <h2>Team Roster</h2>
+    <div class="grid">
+        <div class="card"><strong>Coach:</strong> yedidya</div>
+        <div class="card"><strong>Captain:</strong> bahilu</div>
+        <div class="card"><strong>Squad:</strong> Community Players</div>
+    </div>
+</section>
+
+<section id="register">
+    <h2>Player Registration</h2>
+    <form onsubmit="submitForm(event)">
+        <input type="text" id="name" aria-label="Full Name" placeholder="Full Name" required>
+        <input type="number" id="age" aria-label="Age" placeholder="Age" min="16" max="60" required>
+        
+        <select id="position" aria-label="Playing Position" required>
+            <option value="" disabled selected>Select Position</option>
+            <option value="Goalkeeper">Goalkeeper</option>
+            <option value="Defender">Defender</option>
+            <option value="Midfielder">Midfielder</option>
+            <option value="Striker">Striker</option>
+        </select>
+
+        <input type="tel" id="phone" aria-label="Phone Number" placeholder="Phone Number (0931444901)" pattern="[0-9]{10,13}" required>
+
+        <button type="submit">Register Now</button>
+    </form>
+</section>
+
+<footer>
+    © 2026 RORI COMMUNITY FC | Unity · Health · Community
+</footer>
+
+<script>
+function submitForm(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const age = document.getElementById("age").value;
+    const position = document.getElementById("position").value;
+    const phone = document.getElementById("phone").value;
+
+    alert(
+        "Registration Received!\n\n" +
+        "Name: " + name + "\n" +
+        "Age: " + age + "\n" +
+        "Position: " + position + "\n" +
+        "Phone: " + phone + "\n\n" +
+        "Welcome to RORI Community FC!"
+    );
+
+    e.target.reset();
+}
+</script>
+
+</body>
+</html>
